@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>ARENA — Campeonato de Futebol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Arena início"><span class="brand-mark">A</span><span>ARENA<span class="brand-dot">.</span><small>CHAMPIONS LEAGUE</small></span></a>
+    <nav><a href="#torneio">Torneio</a><a href="#participantes">Participantes</a><a href="#jogos">Partidas</a><a href="#hall">Hall da fama</a></nav>
+    <div class="top-actions"><span class="live-dot"></span><span class="season">TEMPORADA 01</span><button class="icon-btn" id="soundToggle" title="Ativar/desativar sons">♫</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> A DISPUTA COMEÇA AQUI</div>
+        <h1>DOIS TIMES.<br><em>UM CAMPEÃO.</em></h1>
+        <p>Monte seu elenco, encare todos os adversários e escreva seu nome na história da Arena.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#participantes">MONTAR CAMPEONATO <span>↗</span></a><button class="btn btn-ghost" id="howBtn">COMO FUNCIONA <span>↓</span></button></div>
+        <div class="hero-stats"><div><b id="heroPlayers">00</b><span>JOGADORES</span></div><i></i><div><b id="heroMatches">00</b><span>PARTIDAS</span></div><i></i><div><b id="heroDone">00%</b><span>CONCLUÍDO</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-ball">⚽</div><div class="hero-glow"></div>
+        <div class="floating-card card-top"><span class="mini-icon">🏆</span><div><b>GLÓRIA ETERNA</b><small>Seu nome no topo</small></div></div>
+        <div class="floating-card card-bottom"><span class="pulse"></span><div><b>FORMATO IDA + VOLTA</b><small>Todos contra todos</small></div></div>
+        <div class="hero-number">01</div>
+      </div>
+    </section>
+
+    <section class="tournament panel" id="torneio">
+      <div class="section-head"><div><div class="eyebrow">CENTRAL DO CAMPEONATO</div><h2>PAINEL <em>DA ARENA</em></h2></div><div class="game-switch" id="gameSwitch"><button class="active" data-game="efootball">eFOOTBALL</button><button data-game="fifa">FIFA</button></div></div>
+      <div class="overview-grid">
+        <div class="overview-card"><span class="over-icon">♟</span><small>PARTICIPANTES</small><strong id="statPlayers">0</strong><span class="muted">Inscritos nesta etapa</span></div>
+        <div class="overview-card"><span class="over-icon">⚔</span><small>JOGOS DE IDA</small><strong id="statFirst">0/0</strong><span class="muted">Todos se enfrentam</span></div>
+        <div class="overview-card"><span class="over-icon">↻</span><small>JOGOS DE VOLTA</small><strong id="statReturn">BLOQUEADO</strong><span class="muted" id="returnHint">Libera após todas as idas</span></div>
+        <div class="overview-card champion-card"><span class="over-icon">♛</span><small>LÍDER ATUAL</small><strong id="statLeader">—</strong><span class="muted">Classificação geral</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span>PROGRESSO DA ETAPA</span><b id="progressText">0%</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
+    </section>
+
+    <section class="content-grid" id="participantes">
+      <div class="panel register-panel">
+        <div class="section-head compact"><div><div class="eyebrow">ENTRE PARA O JOGO</div><h2>NOVO <em>PARTICIPANTE</em></h2></div><span class="step">01 / 03</span></div>
+        <form id="playerForm">
+          <label for="playerName">NOME DO JOGADOR</label><input id="playerName" maxlength="24" placeholder="Ex: Andrey" required>
+          <div class="team-label"><label for="brTeam">TIME BRASILEIRO</label><span>ESCOLHA 1</span></div>
+          <select id="brTeam" required><option value="">Selecione seu time...</option></select>
+          <div class="team-label"><label for="euTeam">TIME EUROPEU</label><span>ESCOLHA 1</span></div>
+          <select id="euTeam" required><option value="">Selecione seu time...</option></select>
+          <button class="btn btn-primary full" type="submit">ADICIONAR À ARENA <span>＋</span></button>
+          <p class="form-note">Cada jogador escolhe exatamente 1 clube brasileiro e 1 europeu. Não pode repetir clube na mesma etapa.</p>
+        </form>
+      </div>
+      <div class="panel roster-panel">
+        <div class="section-head compact"><div><div class="eyebrow">QUEM VAI PRA CIMA?</div><h2>ELENCO <em>INSCRITO</em></h2></div><span class="count-pill" id="rosterCount">0 JOGADORES</span></div>
+        <div class="roster-list" id="rosterList"><div class="empty-state"><span>♙</span><b>NENHUM JOGADOR AINDA</b><small>O primeiro a entrar faz história.</small></div></div>
+        <div class="roster-footer"><span id="rosterFoot">Adicione jogadores para sortear os confrontos.</span><button class="text-btn" id="clearPlayers">LIMPAR ETAPA</button></div>
+      </div>
+    </section>
+
+    <section class="panel draw-panel" id="jogos">
+      <div class="section-head"><div><div class="eyebrow">O DESTINO ESTÁ LANÇADO</div><h2>SORTEIO <em>DOS CONFRONTOS</em></h2></div><div class="draw-status" id="drawStatus"><span class="status-dot"></span> AGUARDANDO SORTEIO</div></div>
+      <div class="draw-area" id="drawArea"><div class="draw-symbol">⚽</div><h3>CHEGOU A HORA DO SORTEIO</h3><p>Inscreva pelo menos dois jogadores para montar os confrontos aleatórios.</p><button class="btn btn-primary" id="drawBtn"> <span>✦</span> SORTEAR JOGOS DE IDA</button></div>
+      <div class="round-tabs"><button class="round-tab active" data-round="first">01 · JOGOS DE IDA</button><button class="round-tab" data-round="return" id="returnTab" disabled>02 · JOGOS DE VOLTA <span class="lock">🔒</span></button></div>
+      <div id="fixtures" class="fixtures"><div class="empty-fixtures">Os confrontos sorteados vão aparecer aqui.</div></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-head"><div><div class="eyebrow">CADA PONTO CONTA</div><h2>TABELA <em>DE CLASSIFICAÇÃO</em></h2></div><span class="table-note">VITÓRIA 3 PTS · EMPATE 1 PT</span></div>
+      <div class="table-scroll"><table><thead><tr><th>#</th><th>JOGADOR</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>PTS</th></tr></thead><tbody id="standings"><tr><td colspan="8" class="empty-cell">A classificação aparece após o sorteio.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel hall-panel" id="hall">
+      <div class="section-head"><div><div class="eyebrow">LENDAS SÃO FEITAS AQUI</div><h2>HALL <em>DA FAMA</em></h2></div><span class="hall-cup">🏆</span></div>
+      <div class="hall-content" id="hallContent"><div class="empty-state"><span>♛</span><b>AINDA NÃO TEMOS CAMPEÃO</b><small>Finalize os jogos de ida e volta para conquistar o troféu.</small></div></div>
+    </section>
+
+    <footer><div class="brand footer-brand"><span class="brand-mark">A</span><span>ARENA<span class="brand-dot">.</span><small>CHAMPIONS LEAGUE</small></span></div><p>FEITO PARA QUEM JOGA PRA VENCER.</p><span>© 2026 ARENA · TEMPORADA 01</span></footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-x" id="modalClose">×</button><div class="modal-cup">🏆</div><div class="eyebrow">A HISTÓRIA FOI ESCRITA</div><h2 id="winnerTitle">CAMPEÃO!</h2><p id="winnerDesc"></p><button class="btn btn-primary" id="modalOk">É CAMPEÃO! <span>✦</span></button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
